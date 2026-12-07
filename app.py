@@ -364,8 +364,8 @@ def render_flavor_atlas(df, raw, notes):
 
     # Display matching tea records.
 
+     # Display matching teas with user-friendly column names.
     with st.expander("See which teas"):
-
         st.dataframe(
             matched[
                 [
@@ -374,7 +374,12 @@ def render_flavor_atlas(df, raw, notes):
                     "body",
                     "caffeine_level"
                 ]
-            ],
+            ].rename(columns={
+                "name_en": "Tea Name",
+                "category": "Tea Category",
+                "body": "Tea Body",
+                "caffeine_level": "Estimated Caffeine"
+            }),
             hide_index=True,
             use_container_width=True
         )
