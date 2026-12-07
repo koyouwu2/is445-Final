@@ -584,14 +584,25 @@ if __name__ == "__main__":
         "**AI assistance:** Integration and code development were supported by ChatGPT. See the AI disclosure for details."
     )
     # Link directly to the GitHub source files rather than Streamlit static copies.
-    repo = (os.environ.get("PROJECT_REPO_URL") or "https://github.com/koyouwu2/IS445-Final").rstrip("/")
-    source_files = [("Application", "app.py"), ("Flavor Atlas", "flavor_atlas.py"), ("Spoken interaction", "spoken_bubbles/index.html"), ("Ranking", "tea_match_ranker.py"), ("Comparison heatmaps", "tea_comparison.py"), ("AI disclosure", "AI_DISCLOSURE.md")]
+     repo = "https://github.com/koyouwu2/is445-Final"
+
+    source_files = [
+        ("Application", "app.py"),
+        ("Flavor Atlas", "flavor_atlas.py"),
+        ("Spoken interaction", "spoken_bubbles/index.html"),
+        ("Ranking", "tea_match_ranker.py"),
+        ("Comparison heatmaps", "tea_comparison.py"),
+        ("AI disclosure", "AI_DISCLOSURE.md")
+    ]
+
     links = []
+
     for label, filename in source_files:
         url = f"{repo}/blob/main/{filename}"
         links.append(f"[{label}]({url})")
+
     st.markdown("**Source files:** " + " · ".join(links))
-    with st.expander("Download source files and disclosure"):
+
         for label, filename in source_files:
             st.download_button(f"Download {label}", (ROOT / filename).read_bytes(), file_name=filename.split("/")[-1], key=f"source_{filename}", mime="text/plain")
     st.caption("Review the AI disclosure for the supplied ranking implementation, integration changes and outstanding testing limitations.")
