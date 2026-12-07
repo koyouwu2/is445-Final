@@ -11,7 +11,7 @@ import base64
 
 import streamlit as st
 import streamlit.components.v1 as components
-from tea_match_ranker import rank_teas, ranking_spec, selected_values as ranking_selected_values
+from tea_match_ranker import rank_teas, ranking_spec
 from tea_comparison import render_comparison
 import os
 
@@ -364,8 +364,8 @@ def render_flavor_atlas(df, raw, notes):
 
     # Display matching tea records.
 
-     # Display matching teas with user-friendly column names.
     with st.expander("See which teas"):
+
         st.dataframe(
             matched[
                 [
@@ -378,7 +378,7 @@ def render_flavor_atlas(df, raw, notes):
                 "name_en": "Tea Name",
                 "category": "Tea Category",
                 "body": "Tea Body",
-                "caffeine_level": "Estimated Caffeine"
+                "caffeine_level": "Estimated Caffeine",
             }),
             hide_index=True,
             use_container_width=True
@@ -564,10 +564,10 @@ if __name__ == "__main__":
             use_container_width=True
         )
 
-        selected_ids = ranking_selected_values(event, "tea_pick", "id")
+        selected_ids = selected_values(event, "tea_pick", "id")
         selected_ids = [i for i in selected_ids if i in set(ranked["id"])]
         with st.expander("Ranking details (table)"):
-            st.dataframe(ranked[["name_en", "body", "caffeine_level", "match_score"]].rename(columns={"match_score": "Match score (%)"}), hide_index=True, use_container_width=True)
+            st.dataframe(ranked[["name_en", "body", "caffeine_level", "match_score"]].rename(columns={"name_en": "Tea Name", "body": "Tea Body", "caffeine_level": "Estimated Caffeine", "match_score": "Match score (%)"}), hide_index=True, use_container_width=True)
     st.session_state["ranked_selected_tea_ids"] = selected_ids
     render_comparison(df, selected_ids, ranked.head(4)["id"].tolist())
     families, detail = atlas_data(df, normalized)
