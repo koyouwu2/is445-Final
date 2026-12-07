@@ -583,8 +583,9 @@ if __name__ == "__main__":
         "- **Wonyoung Kim** — Side-by-side comparison heatmaps and interactive comparison features.\n\n"
         "**AI assistance:** Integration and code development were supported by ChatGPT. See the AI disclosure for details."
     )
-    # Link directly to the GitHub source files rather than Streamlit static copies.
-     repo = "https://github.com/koyouwu2/is445-Final"
+    
+    # Link directly to the GitHub source files.
+    repo = "https://github.com/koyouwu2/is445-Final"
 
     source_files = [
         ("Application", "app.py"),
@@ -603,6 +604,15 @@ if __name__ == "__main__":
 
     st.markdown("**Source files:** " + " · ".join(links))
 
+
+    with st.expander("Download source files and disclosure"):
         for label, filename in source_files:
-            st.download_button(f"Download {label}", (ROOT / filename).read_bytes(), file_name=filename.split("/")[-1], key=f"source_{filename}", mime="text/plain")
-    st.caption("Review the AI disclosure for the supplied ranking implementation, integration changes and outstanding testing limitations.")
+            st.download_button(
+                f"Download {label}",
+                (ROOT / filename).read_bytes(),
+                file_name=filename.split("/")[-1],
+                key=f"source_{filename}",
+                mime="text/plain"
+            )
+
+    st.caption("Review the AI disclosure for details.")
