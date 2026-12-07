@@ -489,7 +489,11 @@ if __name__ == "__main__":
         '<h1 class="hero">You’re my <em>cup of tea.</em></h1>'
         f'<img class="hero-tea" src="data:image/svg+xml;base64,{tea_art}" alt="Illustration of a cup of tea viewed from above">'
         '<p class="hero-subtitle">Find your perfect match.</p>'
-        '<p class="byline">Wonyoung Kim · Manpreet Dhillon · Koyou Wu</p>'
+        '<div class="byline" style="text-align:center;">'
+        '<div>• Manpreet Dhillon (mdhil2)</div>'
+        '<div>• Koyou Wu (koyouwu2)</div>'
+        '<div>• Wonyoung Kim (wk15)</div>'
+        '</div>'
         '</div>',
         unsafe_allow_html=True
     )
