@@ -469,9 +469,28 @@ if __name__ == "__main__":
     )
 
 
-    # Switch between Part 3.1 (public) and Part 2 (expert).
+# Switch between Part 3.1 (public) and Part 2 (expert).
     # AI-assisted integration: preserve both original visualizations.
+
+    st.markdown("""
+        <style>
+        .st-key-dashboard_navigation [role="radiogroup"] label p {
+            font-size: 22px !important;
+            font-weight: 600 !important;
+        }
+
+        .st-key-dashboard_navigation [role="radiogroup"] {
+            gap: 32px !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
     page = st.radio(
+        "Choose your experience",
+        ["Public Application", "Expert Dashboard"],
+        horizontal=True,
+        key="dashboard_navigation",
+    )
         "Choose your experience",
         ["Public Application", "Expert Dashboard"],
         horizontal=True,
