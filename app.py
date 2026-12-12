@@ -465,7 +465,7 @@ if __name__ == "__main__":
 
     st.set_page_config(
         page_title="You're My Cup of Tea",
-        page_icon="🫖",
+        page_icon="🍃",
         layout="wide"
     )
 
