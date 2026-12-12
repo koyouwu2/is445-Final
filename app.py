@@ -491,11 +491,7 @@ if __name__ == "__main__":
         horizontal=True,
         key="dashboard_navigation",
     )
-        "Choose your experience",
-        ["Public Application", "Expert Dashboard"],
-        horizontal=True,
-        key="dashboard_navigation",
-    )
+    
 
     if page == "Expert Dashboard":
         expert_path = ROOT / "Part2_Chinese_Tea_Explorer.html"
