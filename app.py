@@ -511,6 +511,11 @@ if __name__ == "__main__":
         .st-key-dashboard_navigation [role="radiogroup"] {
             gap: 32px !important;
         }
+
+              .st-key-dashboard_navigation [data-testid="stWidgetLabel"] p {
+            font-size: 26px !important;
+            font-weight: 600 !important;
+        }
         </style>
         """, unsafe_allow_html=True)
 
